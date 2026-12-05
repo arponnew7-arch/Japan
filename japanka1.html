@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>জাপানিজ শিখি</title>
+<style>
+:root{--bg:#f2f5f9;--card:#fff;--ink:#1b2440;--mute:#5d6786;--line:#d9dfec;--ac:#26357a;--acs:#e3e8fb;--ok:#1f7a55;--oks:#dcf2e8;--bad:#b3322b;--bads:#fbe3e1;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10142a;--card:#1a2040;--ink:#e8ecfa;--mute:#98a2c8;--line:#2d3560;--ac:#9fb0ff;--acs:#252d5c;--ok:#5fd0a0;--oks:#16382c;--bad:#ff8f87;--bads:#3d1d1b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali","Kalpurush","Nirmala UI","Hind Siliguri",system-ui,sans-serif;line-height:1.6}
+.jp{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 14px 100px}
+h1{font-size:1.5rem;margin:6px 0 2px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:.95rem}
+.hero{background:var(--ac);color:#fff;border-radius:18px;padding:18px;display:flex;align-items:center;gap:16px;margin-bottom:14px}
+:root:not([data-theme="light"]) .hero{color:var(--ink)}
+.hero .big{font-size:4.2rem;line-height:1;border:2px solid currentColor;border-radius:12px;width:92px;height:92px;display:grid;place-items:center;background:transparent;color:inherit;cursor:pointer}
+.hero p{margin:0;font-size:.95rem}
+.bar{height:8px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;max-width:180px;border:0;background:none;color:var(--mute);font:inherit;font-size:.95rem;padding:8px 4px;border-radius:10px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--acs);color:var(--ac);font-weight:700}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.seg button,.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.9rem;padding:6px 12px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 2px;text-align:center;cursor:pointer;font:inherit;color:var(--ink)}
+.k b{display:block;font-size:1.9rem;line-height:1.2;font-weight:500}
+.k span{display:block;font-size:.75rem;color:var(--mute)}
+.k em{display:block;font-style:normal;font-size:.85rem;color:var(--ac);font-weight:600}
+.k.gap{visibility:hidden}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.card .t{flex:1;min-width:0}
+.card .j{font-size:1.5rem;font-weight:600;line-height:1.3}
+.card .r{color:var(--mute);font-size:.88rem}
+.card .b{font-weight:600}
+.card .e{color:var(--mute);font-size:.92rem}
+.ib{border:1px solid var(--line);background:var(--card);color:var(--ac);width:42px;height:42px;border-radius:50%;font-size:1.15rem;cursor:pointer;flex:none;display:grid;place-items:center}
+.ib.on{background:var(--ok);border-color:var(--ok);color:#fff}
+input[type=search]{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin-bottom:10px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.q .big{font-size:2.6rem;font-weight:600;margin:6px 0}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts button{font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.opts button.good{background:var(--oks);border-color:var(--ok)}
+.opts button.wrong{background:var(--bads);border-color:var(--bad)}
+.score{color:var(--mute);font-size:.9rem}
+.next{margin-top:12px;font:inherit;background:var(--ac);color:var(--bg);border:0;border-radius:12px;padding:10px 22px;cursor:pointer}
+.cv{--w:min(320px,calc(100vw - 56px));position:relative;width:var(--w);height:var(--w);margin:0 auto}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border:2px dashed var(--line);border-radius:14px;z-index:2;cursor:crosshair}
+.gh{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--w)*.7);color:var(--mute);opacity:.28;z-index:1;user-select:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 var(--ac)}100%{box-shadow:0 0 0 16px transparent}}
+.speaking{animation:ping .7s ease-out}
+#toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%) translateY(20px);background:var(--ac);color:#fff;padding:10px 18px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:90vw;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#diag{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:14px;font-size:.85rem;font-family:monospace;white-space:pre-wrap;display:none;max-height:280px;overflow:auto}
+#diagBtn{position:fixed;left:10px;bottom:78px;background:var(--card);border:1px solid var(--line);color:var(--mute);font:inherit;font-size:.8rem;padding:6px 10px;border-radius:999px;cursor:pointer;z-index:6}
+@media (max-width:380px){.k b{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<main>
+<h1>জাপানিজ শিখি</h1>
+<p class="sub">🔊 বাটনে চাপলেই উচ্চারণ শুনবেন — ইনবিল্ট বা অনলাইন, অটো।</p>
+<div class="hero">
+<button class="big jp" id="heroBtn">あ</button>
+<div><p><b id="heroTxt">ছুঁয়ে শুনুন: “আ”</b></p><p id="prog">০ টি শব্দ শেখা হয়েছে</p><div class="bar"><i id="pbar"></i></div></div>
+</div>
+
+<div id="statusNote" style="display:none;background:var(--acs);border-radius:12px;padding:10px 14px;font-size:.85rem;margin-bottom:12px;border-left:4px solid var(--ac)"></div>
+
+<section id="v-kana"></section>
+<section id="v-words" hidden></section>
+<section id="v-quiz" hidden></section>
+<section id="v-write" hidden></section>
+<div id="diag"></div>
+</main>
+<nav role="tablist">
+<button role="tab" data-v="kana" aria-selected="true">কানা</button>
+<button role="tab" data-v="words" aria-selected="false">শব্দ</button>
+<button role="tab" data-v="quiz" aria-selected="false">কুইজ</button>
+<button role="tab" data-v="write" aria-selected="false">লেখা</button>
+</nav>
+<button id="diagBtn">🔍 ভয়েস টেস্ট</button>
+<div id="toast"></div>
+
+<script>
+/* ========= ডেটা ========= */
+var HI=["あいうえお","かきくけこ","さしすせそ","たちつてと","なにぬねの","はひふへほ","まみむめも","や.ゆ.よ","らりるれろ","わ.を.ん"];
+var RO=["a i u e o","ka ki ku ke ko","sa shi su se so","ta chi tsu te to","na ni nu ne no","ha hi fu he ho","ma mi mu me mo","ya . yu . yo","ra ri ru re ro","wa . wo . n"];
+var CM={k:"ক",s:"স",t:"ত",n:"ন",h:"হ",m:"ম",r:"র"},VW={a:"া",i:"ি",u:"ু",e:"ে",o:"ো"},VS={a:"আ",i:"ই",u:"উ",e:"এ",o:"ও"};
+var SP={shi:"শি",chi:"চি",tsu:"ৎসু",fu:"ফু",ya:"ইয়া",yu:"ইউ",yo:"ইয়ো",wa:"ওয়া",wo:"ও",n:"ন্"};
+function bn(r){if(SP[r])return SP[r];if(r.length==1)return VS[r];return CM[r[0]]+VW[r[1]]}
+
+var W=[
+["こんにちは","konnichiwa","হ্যালো, শুভ দিন","Hello","শুভেচ্ছা"],
+["おはようございます","ohayou gozaimasu","শুভ সকাল","Good morning","শুভেচ্ছা"],
+["こんばんは","konbanwa","শুভ সন্ধ্যা","Good evening","শুভেচ্ছা"],
+["はじめまして","hajimemashite","প্রথম দেখা হলো","Nice to meet you","শুভেচ্ছা"],
+["ありがとうございます","arigatou gozaimasu","অনেক ধন্যবাদ","Thank you","শুভেচ্ছা"],
+["すみません","sumimasen","মাফ করবেন, দুঃখিত","Excuse me / Sorry","শুভেচ্ছা"],
+["おねがいします","onegaishimasu","অনুগ্রহ করে","Please","শুভেচ্ছা"],
+["はい","hai","হ্যাঁ","Yes","শুভেচ্ছা"],
+["いいえ","iie","না","No","শুভেচ্ছা"],
+["さようなら","sayounara","বিদায়","Goodbye","শুভেচ্ছা"],
+["わかりません","wakarimasen","আমি বুঝতে পারছি না","I do not understand","শুভেচ্ছা"],
+["もういちどおねがいします","mou ichido onegaishimasu","আবার একবার বলুন","Please say it once more","শুভেচ্ছা"],
+["いち","ichi","এক (১)","One","সংখ্যা"],
+["に","ni","দুই (২)","Two","সংখ্যা"],
+["さん","san","তিন (৩)","Three","সংখ্যা"],
+["よん","yon","চার (৪)","Four","সংখ্যা"],
+["ご","go","পাঁচ (৫)","Five","সংখ্যা"],
+["ろく","roku","ছয় (৬)","Six","সংখ্যা"],
+["なな","nana","সাত (৭)","Seven","সংখ্যা"],
+["はち","hachi","আট (৮)","Eight","সংখ্যা"],
+["きゅう","kyuu","নয় (৯)","Nine","সংখ্যা"],
+["じゅう","juu","দশ (১০)","Ten","সংখ্যা"],
+["しごと","shigoto","কাজ","Work / Job","কাজ ও জীবন"],
+["かいしゃ","kaisha","কোম্পানি","Company","কাজ ও জীবন"],
+["きゅうりょう","kyuuryou","বেতন","Salary","কাজ ও জীবন"],
+["やすみ","yasumi","ছুটি","Day off / Holiday","কাজ ও জীবন"],
+["じかん","jikan","সময়","Time","কাজ ও জীবন"],
+["みず","mizu","পানি","Water","কাজ ও জীবন"],
+["ごはん","gohan","ভাত, খাবার","Rice / Meal","কাজ ও জীবন"],
+["トイレ","toire","টয়লেট","Toilet","কাজ ও জীবন"],
+["びょういん","byouin","হাসপাতাল","Hospital","কাজ ও জীবন"],
+["たすけて","tasukete","সাহায্য করুন!","Help!","কাজ ও জীবন"],
+["だいじょうぶ","daijoubu","ঠিক আছে","It is OK","কাজ ও জীবন"]
+];
+
+var $=function(s){return document.querySelector(s)};
+var done={};try{done=JSON.parse(localStorage.getItem("nh-done")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("nh-done",JSON.stringify(done))}catch(e){}}
+function toBn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
+
+var toastTimer;
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on")},2500)}
+
+/* ========= ভয়েস সিস্টেম ========= */
+var synth = window.speechSynthesis || null;
+var jaVoice = null;
+var currentAudio = null;
+var onlineMode = null; // 'streamelements' | 'google' | null
+
+function refreshVoices(){
+  if(!synth) return;
+  var list = [];
+  try{ list = synth.getVoices() || []; }catch(e){}
+  var ja = list.filter(function(v){ return /^ja/i.test(v.lang || ""); });
+  jaVoice = ja[0] || null;
+  showStatus();
+}
+
+function showStatus(){
+  var n = $("#statusNote");
+  if(jaVoice){
+    n.style.display = "block";
+    n.innerHTML = "✅ আপনার ফোনে জাপানিজ ভয়েস পাওয়া গেছে — অফলাইনেও কাজ করবে।";
+    n.style.borderLeftColor = "var(--ok)";
+  } else if(onlineMode){
+    n.style.display = "block";
+    n.innerHTML = "🌐 জাপানিজ ভয়েস নেই — অনলাইন TTS কাজ করছে। ইন্টারনেট লাগবে।";
+    n.style.borderLeftColor = "var(--ac)";
+  } else {
+    n.style.display = "block";
+    n.innerHTML = "⚠️ জাপানিজ ভয়েস নেই। নিচের <b>🔍 ভয়েস টেস্ট</b> বাটনে চাপুন।";
+    n.style.borderLeftColor = "var(--bad)";
+  }
+}
+
+if(synth){
+  refreshVoices();
+  if(synth.addEventListener) synth.addEventListener("voiceschanged", refreshVoices);
+  else synth.onvoiceschanged = refreshVoices;
+  [250,800,2000,4000].forEach(function(ms){setTimeout(refreshVoices,ms)});
+}
+
+function stopAll(){
+  if(currentAudio){try{currentAudio.pause();currentAudio.currentTime=0}catch(e){};currentAudio=null}
+  if(synth){try{synth.cancel()}catch(e){}}
+}
+
+/* ========= নেটিভ TTS ========= */
+function speakNative(t){
+  stopAll();
+  var u = new SpeechSynthesisUtterance(t);
+  u.lang="ja-JP";
+  u.rate = t.replace(/\s/g,"").length<=2 ? 0.72 : 0.92;
+  u.pitch=1;u.volume=1;
+  if(jaVoice) u.voice = jaVoice;
+  try{synth.speak(u)}catch(e){tryOnline(t)}
+}
+
+/* ========= অনলাইন TTS — একাধিক সোর্স চেষ্টা ========= */
+function tryUrl(url, timeout){
+  return new Promise(function(resolve){
+    var a = new Audio();
+    a.preload = "auto";
+    var done = false;
+    function finish(ok){ if(!done){done=true; resolve(ok ? a : null);} }
+    a.oncanplaythrough = function(){ a.play().then(function(){finish(true)}).catch(function(){finish(false)}) };
+    a.onerror = function(){finish(false)};
+    setTimeout(function(){finish(false)}, timeout||4000);
+    a.src = url;
+    a.load();
+  });
+}
+
+var SOURCES = [
+  { name: "StreamElements", fn: function(t){
+      return "https://api.streamelements.com/kappa/v2/speech?voice=ja-JP-Wavenet-B&text="+encodeURIComponent(t);
+  }},
+  { name: "StreamElements-Std", fn: function(t){
+      return "https://api.streamelements.com/kappa/v2/speech?voice=ja-JP-Standard-A&text="+encodeURIComponent(t);
+  }},
+  { name: "Google-Translate", fn: function(t){
+      return "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=ja&q="+encodeURIComponent(t);
+  }},
+  { name: "Google-Alt", fn: function(t){
+      return "https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q="+encodeURIComponent(t);
+  }}
+];
+
+async function tryOnline(t){
+  stopAll();
+  for(var i=0;i<SOURCES.length;i++){
+    var src = SOURCES[i];
+    var audio = await tryUrl(src.fn(t), 4500);
+    if(audio){
+      onlineMode = src.name;
+      currentAudio = audio;
+      audio.onended = function(){ currentAudio = null; };
+      showStatus();
+      return true;
+    }
+  }
+  toast("⚠️ সব অনলাইন সোর্স ব্যর্থ — 🔍 টেস্ট চাপুন");
+  return false;
+}
+
+/* ========= মূল say() ========= */
+function pulse(el){if(!el||!el.classList)return;el.classList.remove("speaking");void el.offsetWidth;el.classList.add("speaking");setTimeout(function(){el.classList.remove("speaking")},700)}
+function clean(t){return String(t==null?"":t).replace(/[_＿]+/g," ").replace(/\s+/g," ").trim()}
+
+function say(text, btn){
+  var t = clean(text);
+  if(!t) return;
+  if(btn) pulse(btn);
+
+  if(synth && jaVoice){ speakNative(t); return; }
+  tryOnline(t);
+}
+
+/* ========= ডায়াগনস্টিক ========= */
+$("#diagBtn").onclick = async function(){
+  var d = $("#diag");
+  d.style.display = "block";
+  d.textContent = "টেস্ট চলছে...\n";
+  var lines = [];
+  lines.push("=== ব্রাউজার ===");
+  lines.push("URL: " + location.href.slice(0,60));
+  lines.push("SpeechSynthesis: " + (synth ? "✅ আছে" : "❌ নেই"));
+  var all = [];
+  try{ all = synth ? synth.getVoices() : []; }catch(e){}
+  lines.push("মোট ভয়েস: " + all.length);
+  var jaCount = all.filter(function(v){return /^ja/i.test(v.lang||"")}).length;
+  lines.push("জাপানিজ ভয়েস: " + jaCount);
+  if(all.length){
+    lines.push("\n=== ভয়েসের নাম ===");
+    all.slice(0,6).forEach(function(v){ lines.push(" • " + v.name + " [" + v.lang + "]") });
+    if(all.length > 6) lines.push(" • ... আরও " + (all.length-6));
+  }
+  lines.push("\n=== অনলাইন TTS টেস্ট ===");
+  d.textContent = lines.join("\n");
+
+  for(var i=0;i<SOURCES.length;i++){
+    var src = SOURCES[i];
+    d.textContent += "\n" + src.name + " টেস্ট করছি...";
+    var audio = await tryUrl(src.fn("こんにちは"), 5000);
+    if(audio){
+      d.textContent += " ✅ OK!";
+      lines.push("✅ " + src.name + " — কাজ করে");
+      try{audio.pause()}catch(e){}
+      break;
+    } else {
+      d.textContent += " ❌ fail";
+      lines.push("❌ " + src.name + " — fail");
+    }
+  }
+  d.textContent = lines.join("\n");
+  if(jaCount === 0 && !onlineMode){
+    d.textContent += "\n\n❌ কিছুই কাজ করেনি।\n\nসমাধান:\n" +
+      "১. ইন্টারনেট চালু আছে?\n" +
+      "২. Chrome/Safari ব্যবহার করছেন?\n" +
+      "৩. ফাইলটা Netlify-তে আপলোড করে সেখান থেকে খুলুন\n" +
+      "৪. অথবা ফোনের সেটিংস থেকে Japanese TTS ভয়েস ডাউনলোড করুন";
+  }
+};
+
+/* ========= প্রোগ্রেস ========= */
+function prog(){
+  var n=Object.keys(done).length;
+  $("#prog").textContent=toBn(n)+" টি শব্দ শেখা হয়েছে (মোট "+toBn(W.length)+")";
+  $("#pbar").style.width=(n/W.length*100)+"%";
+}
+$("#heroBtn").onclick=function(){say("あ", this)};
+
+/* ========= কানা ========= */
+var script="h";
+function kana(){
+  var el=$("#v-kana");
+  var h='<div class="seg"><button data-s="h" aria-pressed="'+(script=="h")+'">হিরাগানা</button><button data-s="k" aria-pressed="'+(script=="k")+'">কাতাকানা</button></div><div class="grid">';
+  HI.forEach(function(row,i){
+    var rs=RO[i].split(" ");
+    for(var j=0;j<5;j++){
+      var c=row[j],r=rs[j];
+      if(c=="."){h+='<div class="k gap"></div>';continue}
+      var ch=script=="k"?String.fromCharCode(c.charCodeAt(0)+96):c;
+      h+='<button class="k jp" data-c="'+ch+'"><b>'+ch+'</b><span>'+r+'</span><em>'+bn(r)+'</em></button>';
+    }
+  });
+  el.innerHTML=h+'</div><p class="sub" style="margin-top:12px">যেকোনো বর্ণ ছুঁলে উচ্চারণ শুনতে পাবেন।</p>';
+  el.querySelectorAll(".seg button").forEach(function(b){b.onclick=function(){script=b.dataset.s;kana()}});
+  el.querySelectorAll(".k[data-c]").forEach(function(b){
+    b.onclick=function(){
+      say(b.dataset.c, b);
+      $("#heroBtn").textContent=b.dataset.c;
+      $("#heroTxt").textContent="উচ্চারণ: “"+b.querySelector("em").textContent+"”";
+    }
+  });
+}
+
+/* ========= শব্দ ========= */
+var cat="সব",term="";
+function words(){
+  var el=$("#v-words");
+  var cs=["সব"].concat(W.map(function(w){return w[4]}).filter(function(x,i,a){return a.indexOf(x)==i}));
+  var h='<input type="search" id="q" placeholder="বাংলা, English বা romaji লিখে খুঁজুন" value="'+term.replace(/"/g,"")+'"><div class="seg">'+cs.map(function(c){return '<button data-c="'+c+'" aria-pressed="'+(c==cat)+'">'+c+'</button>'}).join("")+'</div><div id="wl"></div>';
+  el.innerHTML=h;
+  el.querySelectorAll(".seg button").forEach(function(b){b.onclick=function(){cat=b.dataset.c;words()}});
+  $("#q").oninput=function(){term=this.value;list()};
+  list();
+}
+function list(){
+  var t=term.toLowerCase(),o="";
+  W.forEach(function(w,i){
+    if(cat!="সব"&&w[4]!=cat)return;
+    if(t&&(w.join(" ").toLowerCase().indexOf(t)<0))return;
+    o+='<div class="card"><button class="ib" data-p="'+i+'">🔊</button><div class="t"><div class="j jp">'+w[0]+'</div><div class="r">'+w[1]+'</div><div class="b">'+w[2]+'</div><div class="e">'+w[3]+'</div></div><button class="ib'+(done[i]?" on":"")+'" data-d="'+i+'">✓</button></div>';
+  });
+  $("#wl").innerHTML=o||'<p class="sub">কিছু পাওয়া যায়নি।</p>';
+  $("#wl").querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){say(W[b.dataset.p][0], b)}});
+  $("#wl").querySelectorAll("[data-d]").forEach(function(b){
+    b.onclick=function(){
+      var i=b.dataset.d;
+      if(done[i])delete done[i];else done[i]=1;
+      save();b.classList.toggle("on");prog();
+    }
+  });
+}
+
+/* ========= কুইজ ========= */
+var mode="w",sc=0,tot=0,cur=null;
+function pool(){
+  if(mode=="w")return W.map(function(w){return{q:w[0],s:w[0],a:w[2],r:w[1]}});
+  var p=[];
+  HI.forEach(function(row,i){
+    var rs=RO[i].split(" ");
+    for(var j=0;j<5;j++){if(row[j]!=".")p.push({q:row[j],s:row[j],a:bn(rs[j]),r:rs[j]})}
+  });
+  return p;
+}
+function quiz(){
+  var el=$("#v-quiz"),P=pool();
+  cur=P[Math.floor(Math.random()*P.length)];
+  var op=[cur.a];
+  while(op.length<4){var x=P[Math.floor(Math.random()*P.length)].a;if(op.indexOf(x)<0)op.push(x)}
+  op.sort(function(){return Math.random()-.5});
+  el.innerHTML='<div class="seg"><button data-m="w" aria-pressed="'+(mode=="w")+'">শব্দ কুইজ</button><button data-m="k" aria-pressed="'+(mode=="k")+'">হিরাগানা কুইজ</button></div><div class="q"><div class="score">সঠিক '+toBn(sc)+" / "+toBn(tot)+'</div><div class="big jp">'+cur.q+'</div><button class="chip" id="ls">🔊 শুনুন</button><p class="sub">'+(mode=="w"?"এর বাংলা অর্থ কোনটি?":"এর উচ্চারণ কোনটি?")+'</p><div class="opts">'+op.map(function(o){return '<button data-a="'+o+'">'+o+'</button>'}).join("")+'</div><div id="fb"></div></div>';
+  el.querySelectorAll(".seg button").forEach(function(b){b.onclick=function(){mode=b.dataset.m;sc=0;tot=0;quiz()}});
+  $("#ls").onclick=function(){say(cur.s, this)};
+  say(cur.s);
+  el.querySelectorAll(".opts button").forEach(function(b){
+    b.onclick=function(){
+      tot++;var ok=b.dataset.a==cur.a;if(ok)sc++;
+      el.querySelectorAll(".opts button").forEach(function(x){x.disabled=true;if(x.dataset.a==cur.a)x.classList.add("good")});
+      if(!ok)b.classList.add("wrong");
+      $("#fb").innerHTML='<p>'+(ok?"সঠিক!":"ভুল।")+' <span class="jp">'+cur.q+'</span> ('+cur.r+') = '+cur.a+'</p><button class="next" id="nx">পরের প্রশ্ন</button>';
+      $("#nx").onclick=quiz;
+    }
+  });
+}
+
+/* ========= লেখা ========= */
+var wi=0,wscript="h";
+function wchars(){
+  var a=[];
+  HI.forEach(function(row,i){
+    var rs=RO[i].split(" ");
+    for(var j=0;j<5;j++){
+      if(row[j]!=".")a.push({c:wscript=="k"?String.fromCharCode(row[j].charCodeAt(0)+96):row[j],r:rs[j]})
+    }
+  });
+  return a;
+}
+function write(){
+  var el=$("#v-write"),L=wchars();
+  if(wi>=L.length)wi=0;
+  var it=L[wi];
+  el.innerHTML='<div class="seg"><button data-s="h" aria-pressed="'+(wscript=="h")+'">হিরাগানা</button><button data-s="k" aria-pressed="'+(wscript=="k")+'">কাতাকানা</button></div><div class="q"><div class="score">'+toBn(wi+1)+" / "+toBn(L.length)+'</div><p class="sub">ধূসর বর্ণের ওপর লিখুন। উচ্চারণ: <b>'+bn(it.r)+'</b> ('+it.r+')</p><div class="cv"><div class="gh jp">'+it.c+'</div><canvas id="cv" width="320" height="320"></canvas></div><div class="seg" style="justify-content:center;margin-top:12px"><button class="chip" id="wp">◀ আগের</button><button class="chip" id="wh">🔊 শুনুন</button><button class="chip" id="wc">মুছুন</button><button class="chip" id="wn">পরের ▶</button></div></div>';
+  var cv=$("#cv"),cx=cv.getContext("2d"),dr=false;
+  cx.lineWidth=12;cx.lineCap="round";cx.lineJoin="round";
+  cx.strokeStyle=getComputedStyle(document.body).color;
+  function pt(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+  cv.onpointerdown=function(e){dr=true;cv.setPointerCapture(e.pointerId);var p=pt(e);cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(p[0]+.1,p[1]);cx.stroke()};
+  cv.onpointermove=function(e){if(!dr)return;var p=pt(e);cx.lineTo(p[0],p[1]);cx.stroke()};
+  cv.onpointerup=cv.onpointercancel=function(){dr=false};
+  $("#wc").onclick=function(){cx.clearRect(0,0,cv.width,cv.height)};
+  $("#wh").onclick=function(){say(it.c, this)};
+  $("#wp").onclick=function(){wi=(wi-1+L.length)%L.length;write()};
+  $("#wn").onclick=function(){wi=(wi+1)%L.length;write()};
+  el.querySelectorAll(".seg button[data-s]").forEach(function(b){b.onclick=function(){wscript=b.dataset.s;write()}});
+}
+
+/* ========= নেভিগেশন ========= */
+var started={};
+document.querySelectorAll("nav button").forEach(function(b){
+  b.onclick=function(){
+    var v=b.dataset.v;
+    document.querySelectorAll("nav button").forEach(function(x){x.setAttribute("aria-selected",x==b)});
+    ["kana","words","quiz","write"].forEach(function(k){$("#v-"+k).hidden=k!=v});
+    if(v=="words"&&!started.w){started.w=1;words()}
+    if(v=="quiz"){sc=0;tot=0;quiz()}
+    if(v=="write")write();
+    window.scrollTo(0,0);
+  }
+});
+
+kana();prog();showStatus();
+</script>
+</body>
+</html>
